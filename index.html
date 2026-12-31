@@ -29,12 +29,14 @@
 <button id="add" class="primary">+ Add routine</button>
 
 <dialog id="editor">
-  <form id="form">
+    <form id="form" novalidate>
     <h2 id="formTitle"></h2>
     <label>Task name<input name="name" maxlength="100" required></label>
     <label>Date<input type="date" name="date" required></label>
-    <div class="row"><label>Starts<input type="time" name="start" ></label>
-    <label>Ends<input type="time" name="end" ></label></div>
+    <div class="row">
+    <label>Starts<input type="time" name="start"></label>
+    <label>Ends<input type="time" name="end"></label>
+    </div>
     <p id="error" role="alert"></p>
     <div class="row"><button type="button" data-close>Cancel</button><button class="primary">Save</button></div>
     <button type="button" id="del" class="danger">Delete routine</button>
