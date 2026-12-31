@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Routine</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#f5f6f8">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <button id="prev" aria-label="Previous day">‹</button>
+    <label class="day"><strong id="dayName"></strong><input type="date" id="date" aria-label="Choose date"></label>
+    <button id="next" aria-label="Next day">›</button>
+  </header>
+  <nav><button id="today">Today</button><button id="settingsBtn">Appearance</button></nav>
+  <section id="summary" aria-live="polite">
+    <div class="pct"><b id="pct">0%</b> <span id="total"></span></div>
+    <progress id="bar" max="100" value="0"></progress>
+    <div id="counts"></div>
+  </section>
+  <button id="review" class="notice" hidden></button>
+  <ol id="list"></ol>
+  <p id="empty">Nothing scheduled for this day. Tap “Add routine” to plan it.</p>
+</main>
+<button id="add" class="primary">+ Add routine</button>
+
+<dialog id="editor">
+  <form id="form">
+    <h2 id="formTitle"></h2>
+    <label>Task name<input name="name" maxlength="100" required></label>
+    <label>Date<input type="date" name="date" required></label>
+    <div class="row"><label>Starts<input type="time" name="start" required></label>
+    <label>Ends<input type="time" name="end" required></label></div>
+    <p id="error" role="alert"></p>
+    <div class="row"><button type="button" data-close>Cancel</button><button class="primary">Save</button></div>
+    <button type="button" id="del" class="danger">Delete routine</button>
+  </form>
+</dialog>
+
+<dialog id="settings">
+  <h2>Appearance</h2>
+  <label>Theme<select id="theme"><option value="system">System default</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  <label>Accent colour<input type="color" id="accent"></label>
+  <div class="row"><button id="reset">Restore default</button><button class="primary" data-close>Done</button></div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
